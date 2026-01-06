@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart AI Wardrobe</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🤖 Smart AI Wardrobe</h1>
+
+    <div class="chat-box">
+        <div class="bot-msg">
+            Hi! I am your Smart AI Wardrobe Assistant.
+        </div>
+
+        {% if result %}
+        <div class="bot-msg">
+            {{ result }}
+        </div>
+        {% endif %}
+    </div>
+
+    <form action="/recommend" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="cloth_image" required>
+
+        <input type="text" name="user_text"
+               placeholder="Ask me what to wear..." required>
+
+        <select name="event">
+            <option>Office</option>
+            <option>Party</option>
+            <option>College</option>
+        </select>
+
+        <select name="weather">
+            <option>Hot</option>
+            <option>Cold</option>
+            <option>Rainy</option>
+        </select>
+
+        <button type="submit">Send 💬</button>
+    </form>
+
+</div>
+
+</body>
